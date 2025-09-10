@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浙江农信党建会议记录系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 配置Tailwind自定义主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C8102E', // 党建红
+                        secondary: '#0052CC', // 农信蓝
+                        neutral: '#F4F5F7',
+                        dark: '#172B4D',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-height {
+                transition: max-height 0.3s ease-in-out;
+            }
+            .tooltip {
+                position: relative;
+            }
+            .tooltip:hover::after {
+                content: attr(data-tooltip);
+                position: absolute;
+                bottom: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #172B4D;
+                color: white;
+                padding: 4px 8px;
+                border-radius: 4px;
+                font-size: 12px;
+                white-space: nowrap;
+                z-index: 50;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-dark">
+    <!-- 顶部导航栏 -->
+    <header class="bg-primary text-white shadow-md sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <i class="fa fa-flag text-2xl"></i>
+                <h1 class="text-xl md:text-2xl font-bold">浙江农信党建会议记录系统</h1>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="hover:text-gray-200 transition-colors"><i class="fa fa-home mr-1"></i> 首页</a>
+                <a href="#meeting-record" class="hover:text-gray-200 transition-colors"><i class="fa fa-file-text-o mr-1"></i> 会议记录</a>
+                <a href="#history" class="hover:text-gray-200 transition-colors"><i class="fa fa-history mr-1"></i> 历史库</a>
+                <a href="#help" class="hover:text-gray-200 transition-colors"><i class="fa fa-question-circle mr-1"></i> 帮助中心</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:block">
+                    <span class="mr-2">张书记</span>
+                    <img src="https://picsum.photos/id/1005/40/40" alt="用户头像" class="w-8 h-8 rounded-full inline-block">
+                </div>
+                <button class="md:hidden text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="fixed inset-0 bg-primary bg-opacity-95 z-40 transform translate-x-full transition-transform duration-300 md:hidden">
+        <div class="p-4 flex justify-end">
+            <button id="close-menu" class="text-white text-2xl">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        <div class="flex flex-col items-center space-y-6 mt-10 text-white text-xl">
+            <a href="#" class="hover:text-gray-200 transition-colors"><i class="fa fa-home mr-2"></i> 首页</a>
+            <a href="#meeting-record" class="hover:text-gray-200 transition-colors"><i class="fa fa-file-text-o mr-2"></i> 会议记录</a>
+            <a href="#history" class="hover:text-gray-200 transition-colors"><i class="fa fa-history mr-2"></i> 历史库</a>
+            <a href="#help" class="hover:text-gray-200 transition-colors"><i class="fa fa-question-circle mr-2"></i> 帮助中心</a>
+            <div class="mt-8 flex items-center">
+                <span class="mr-3">张书记</span>
+                <img src="https://picsum.photos/id/1005/50/50" alt="用户头像" class="w-10 h-10 rounded-full">
+            </div>
+        </div>
+    </div>
+
+    <!-- 主横幅 -->
+    <section class="bg-gradient-to-r from-primary to-primary/80 text-white py-12 md:py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4 text-shadow">
+                    简化党建会议记录流程
+                </h2>
+                <p class="text-lg md:text-xl opacity-90 mb-8">
+                    智能填写、自动校验、历史参考，让党建工作更高效、更规范
+                </p>
+                <a href="#meeting-record" class="inline-block bg-white text-primary font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                    开始记录会议 <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能亮点 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">专为浙江农信党建工作者打造</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-neutral rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-rocket text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">快速上手</h3>
+                    <p class="text-gray-600">为新接手党建工作者提供直观指引，内置"三会一课"等规范说明，降低学习成本。</p>
+                </div>
+                <div class="bg-neutral rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-tachometer text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">流程简化</h3>
+                    <p class="text-gray-600">按标准流程引导填写，如支委会的"第一议题"到"部署事项"的完整流程，减少思考时间。</p>
+                </div>
+                <div class="bg-neutral rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-shield text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">智能校验</h3>
+                    <p class="text-gray-600">自动检查会议日期、出席人数等常见错误，及时提醒，确保记录规范准确。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 会议记录表单 -->
+    <section id="meeting-record" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">会议记录</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">填写会议基本信息，系统将按标准流程引导您完成记录，自动生成规范表格</p>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                <!-- 步骤导航 -->
+                <div class="bg-gray-50 border-b">
+                    <div class="flex">
+                        <div class="step-item active flex-1 py-4 px-6 text-center border-b-2 border-primary text-primary font-medium">
+                            <i class="fa fa-info-circle mr-2"></i>基本信息
+                        </div>
+                        <div class="step-item flex-1 py-4 px-6 text-center border-b-2 border-gray-200 text-gray-500 font-medium">
+                            <i class="fa fa-list-alt mr-2"></i>会议内容
+                        </div>
+                        <div class="step-item flex-1 py-4 px-6 text-center border-b-2 border-gray-200 text-gray-500 font-medium">
+                            <i class="fa fa-check-circle mr-2"></i>确认提交
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 表单内容 -->
+                <form id="meeting-form" class="p-6 md:p-8">
+                    <!-- 步骤1：基本信息 -->
+                    <div id="step-1" class="step-content">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="meeting-type" class="block text-sm font-medium text-gray-700 mb-1">会议类型 <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select id="meeting-type" name="meeting-type" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                        <option value="">请选择会议类型</option>
+                                        <option value="committee" class="tooltip" data-tooltip="支委会是党支部委员会的简称，是党支部日常工作的领导机构">支委会</option>
+                                        <option value="general" class="tooltip" data-tooltip="党员大会是党支部的最高领导机关，由全体党员参加">党员大会</option>
+                                        <option value="democratic" class="tooltip" data-tooltip="组织生活会是党支部或党小组以交流思想、总结经验教训、开展批评与自我批评为中心内容的组织生活制度">组织生活会</option>
+                                        <option value="lesson" class="tooltip" data-tooltip="党课是以上课讲授的形式进行党的基本知识教育，是中国共产党对党员和申请入党的积极分子进行教育的重要方式">党课</option>
+                                        <option value="other">其他会议</option>
+                                    </select>
+                                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                        <i class="fa fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="meeting-date" class="block text-sm font-medium text-gray-700 mb-1">会议日期 <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <input type="date" id="meeting-date" name="meeting-date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                    <div id="date-warning" class="hidden absolute -bottom-6 left-0 text-sm text-amber-600">
+                                        <i class="fa fa-exclamation-circle mr-1"></i> 注意：此日期为周末
+                                    </div>
+                                    <div id="document-warning" class="hidden absolute -bottom-6 left-0 text-sm text-amber-600">
+                                        <i class="fa fa-exclamation-circle mr-1"></i> 注意：有相关文件在此日期后发布
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="meeting-time" class="block text-sm font-medium text-gray-700 mb-1">会议时间 <span class="text-red-500">*</span></label>
+                                <input type="time" id="meeting-time" name="meeting-time" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                            </div>
+                            <div>
+                                <label for="meeting-location" class="block text-sm font-medium text-gray-700 mb-1">会议地点 <span class="text-red-500">*</span></label>
+                                <input type="text" id="meeting-location" name="meeting-location" placeholder="例如：党委会议室" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="meeting-theme" class="block text-sm font-medium text-gray-700 mb-1">会议主题 <span class="text-red-500">*</span></label>
+                            <input type="text" id="meeting-theme" name="meeting-theme" placeholder="请输入会议主题" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="total-members" class="block text-sm font-medium text-gray-700 mb-1">应到人数 <span class="text-red-500">*</span></label>
+                                <input type="number" id="total-members" name="total-members" min="1" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                            </div>
+                            <div>
+                                <label for="present-members" class="block text-sm font-medium text-gray-700 mb-1">实到人数 <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <input type="number" id="present-members" name="present-members" min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                    <div id="attendance-warning" class="hidden absolute -bottom-6 left-0 text-sm text-amber-600">
+                                        <i class="fa fa-exclamation-circle mr-1"></i> 注意：出席率未达到80%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="absent-members" class="block text-sm font-medium text-gray-700 mb-1">缺席人员</label>
+                            <textarea id="absent-members" name="absent-members" rows="2" placeholder="请输入缺席人员姓名，用逗号分隔" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                            <div id="absent-warning" class="hidden mt-1 text-sm text-amber-600">
+                                <i class="fa fa-exclamation-circle mr-1"></i> 注意：李同志已连续半年未出席会议
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="recorder" class="block text-sm font-medium text-gray-700 mb-1">记录人 <span class="text-red-500">*</span></label>
+                            <input type="text" id="recorder" name="recorder" placeholder="请输入记录人姓名" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- 步骤2：会议内容（根据会议类型动态变化） -->
+                    <div id="step-2" class="step-content hidden">
+                        <div id="committee-content" class="meeting-content">
+                            <h3 class="text-lg font-semibold mb-4 pb-2 border-b">支委会会议内容</h3>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">第一议题 <span class="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded">必填</span></label>
+                                
+                                <div class="mb-4 pl-4 border-l-2 border-primary/30">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">学习习近平新时代中国特色社会主义思想</label>
+                                    <textarea rows="3" placeholder="请记录学习内容要点" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                                </div>
+                                
+                                <div class="mb-4 pl-4 border-l-2 border-primary/30">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">传达省行党委相关意见</label>
+                                    <textarea rows="3" placeholder="请记录省行党委相关意见" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                                </div>
+                                
+                                <div class="mb-4 pl-4 border-l-2 border-primary/30">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">本行贯彻落实意见</label>
+                                    <textarea rows="3" placeholder="请记录本行贯彻落实意见" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                                </div>
+                                
+                                <div class="pl-4 border-l-2 border-primary/30">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">支行贯彻落实措施</label>
+                                    <textarea rows="3" placeholder="请记录支行贯彻落实措施" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">工作部署 <span class="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded">必填</span></label>
+                                <div id="deployments">
+                                    <div class="deployment-item mb-4 p-4 border border-gray-200 rounded-lg">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <label class="block text-sm font-medium text-gray-700">部署事项 1</label>
+                                            <button type="button" class="text-gray-400 hover:text-red-500 transition-colors delete-deployment">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </div>
+                                        <textarea rows="2" placeholder="请输入部署事项内容" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors mb-2"></textarea>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <input type="text" placeholder="责任部门" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                            <input type="date" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" id="add-deployment" class="mt-2 text-primary hover:text-primary/80 text-sm font-medium flex items-center">
+                                    <i class="fa fa-plus-circle mr-1"></i> 添加部署事项
+                                </button>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">选举事宜</label>
+                                <textarea rows="3" placeholder="如有选举事宜，请在此记录" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">其他事项</label>
+                                <textarea rows="3" placeholder="请记录其他需要讨论的事项" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                            </div>
+                        </div>
+
+                        <div id="general-content" class="meeting-content hidden">
+                            <h3 class="text-lg font-semibold mb-4 pb-2 border-b">党员大会会议内容</h3>
+                            <!-- 党员大会特定内容 -->
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">会议议程</label>
+                                <textarea rows="3" placeholder="请列出会议议程" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">报告内容</label>
+                                <textarea rows="4" placeholder="请记录工作报告主要内容" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">讨论情况</label>
+                                <textarea rows="4" placeholder="请记录党员讨论情况" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">决议事项</label>
+                                <textarea rows="4" placeholder="请记录会议通过的决议" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 其他会议类型的内容区域 -->
+                        <div id="democratic-content" class="meeting-content hidden">
+                            <h3 class="text-lg font-semibold mb-4 pb-2 border-b">组织生活会会议内容</h3>
+                            <!-- 组织生活会特定内容 -->
+                        </div>
+
+                        <div id="lesson-content" class="meeting-content hidden">
+                            <h3 class="text-lg font-semibold mb-4 pb-2 border-b">党课会议内容</h3>
+                            <!-- 党课特定内容 -->
+                        </div>
+
+                        <div id="other-content" class="meeting-content hidden">
+                            <h3 class="text-lg font-semibold mb-4 pb-2 border-b">其他会议内容</h3>
+                            <!-- 其他会议特定内容 -->
+                        </div>
+                    </div>
+
+                    <!-- 步骤3：确认提交 -->
+                    <div id="step-3" class="step-content hidden">
+                        <div class="bg-gray-50 p-6 rounded-lg mb-6">
+                            <h3 class="text-lg font-semibold mb-4">会议记录预览</h3>
+                            <div id="preview-content" class="text-sm space-y-3">
+                                <p><span class="font-medium">会议类型：</span><span id="preview-type">-</span></p>
+                                <p><span class="font-medium">会议日期：</span><span id="preview-date">-</span></p>
+                                <p><span class="font-medium">会议时间：</span><span id="preview-time">-</span></p>
+                                <p><span class="font-medium">会议地点：</span><span id="preview-location">-</span></p>
+                                <p><span class="font-medium">会议主题：</span><span id="preview-theme">-</span></p>
+                                <p><span class="font-medium">应到人数：</span><span id="preview-total">-</span></p>
+                                <p><span class="font-medium">实到人数：</span><span id="preview-present">-</span></p>
+                                <p><span class="font-medium">缺席人员：</span><span id="preview-absent">-</span></p>
+                                <p><span class="font-medium">记录人：</span><span id="preview-recorder">-</span></p>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">审核意见</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                <option value="pending">待审核</option>
+                                <option value="approved">审核通过</option>
+                                <option value="revised">需要修改</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">备注说明</label>
+                            <textarea rows="2" placeholder="请输入审核意见或其他说明" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"></textarea>
+                        </div>
+
+                        <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                            <h4 class="font-medium text-blue-800 mb-2 flex items-center">
+                                <i class="fa fa-info-circle mr-2"></i> 提交说明
+                            </h4>
+                            <ul class="text-sm text-blue-700 space-y-1 list-disc pl-5">
+                                <li>提交后会议记录将进入审核流程</li>
+                                <li>审核通过的记录将存入历史库</li>
+                                <li>您可以在"历史库"中查看所有已审核的会议记录</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 表单按钮 -->
+                    <div class="flex justify-between mt-8">
+                        <button type="button" id="prev-btn" class="hidden px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors flex items-center">
+                            <i class="fa fa-arrow-left mr-2"></i> 上一步
+                        </button>
+                        <div class="ml-auto">
+                            <button type="button" id="next-btn" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors flex items-center">
+                                下一步 <i class="fa fa-arrow-right ml-2"></i>
+                            </button>
+                            <button type="button" id="submit-btn" class="hidden px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors flex items-center">
+                                提交记录 <i class="fa fa-check ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 历史库 -->
+    <section id="history" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">历史资料库</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">提供前五年的年度计划及特色品牌，为新接手的党建工作者提供参考</p>
+            
+            <div class="max-w-5xl mx-auto">
+                <!-- 筛选器 -->
+                <div class="bg-gray-50 p-4 rounded-lg mb-8">
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">年份</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                <option value="all">全部年份</option>
+                                <option value="2024">2024年</option>
+                                <option value="2023">2023年</option>
+                                <option value="2022">2022年</option>
+                                <option value="2021">2021年</option>
+                                <option value="2020">2020年</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">资料类型</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                <option value="all">全部类型</option>
+                                <option value="plan">年度计划</option>
+                                <option value="brand">特色品牌</option>
+                                <option value="meeting">会议记录</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">搜索</label>
+                            <div class="relative">
+                                <input type="text" placeholder="关键词搜索" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors pl-10">
+                                <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                    <i class="fa fa-search"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 历史资料列表 -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- 年度计划 -->
+                    <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <div class="bg-primary/10 px-6 py-4 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-primary flex items-center">
+                                <i class="fa fa-calendar-check-o mr-2"></i> 2024年度党建工作计划
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 text-sm mb-4">围绕学习贯彻党的二十大精神，深化"不忘初心、牢记使命"主题教育成果，推进党建与业务深度融合...</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">发布日期：2024-01-15</span>
+                                <a href="#" class="text-secondary hover:text-secondary/80 text-sm font-medium flex items-center">
+                                    查看详情 <i class="fa fa-angle-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 特色品牌 -->
+                    <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <div class="bg-secondary/10 px-6 py-4 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-secondary flex items-center">
+                                <i class="fa fa-star mr-2"></i> "红色信贷"特色品牌创建方案
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 text-sm mb-4">以"红色信贷"为抓手，建立党员示范岗，推动信贷服务向乡村振兴重点领域倾斜，助力共同富裕...</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">发布日期：2023-05-20</span>
+                                <a href="#" class="text-secondary hover:text-secondary/80 text-sm font-medium flex items-center">
+                                    查看详情 <i class="fa fa-angle-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 历史会议记录 -->
+                    <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <div class="bg-gray-100 px-6 py-4 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold flex items-center">
+                                <i class="fa fa-file-text mr-2"></i> 2023年度第一次支委会记录
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 text-sm mb-4">学习传达省联社年度工作会议精神，研究部署本行年度党建工作重点，讨论确定党员发展计划...</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">会议日期：2023-02-10</span>
+                                <a href="#" class="text-secondary hover:text-secondary/80 text-sm font-medium flex items-center">
+                                    查看详情 <i class="fa fa-angle-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 历史资料 -->
+                    <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <div class="bg-primary/10 px-6 py-4 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-primary flex items-center">
+                                <i class="fa fa-calendar-check-o mr-2"></i> 2023年度党建工作总结
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 text-sm mb-4">全年开展集中学习24次，组织生活会4次，发展新党员8名，完成"红色信贷"投放1.2亿元...</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">发布日期：2023-12-25</span>
+                                <a href="#" class="text-secondary hover:text-secondary/80 text-sm font-medium flex items-center">
+                                    查看详情 <i class="fa fa-angle-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 加载更多 -->
+                <div class="text-center mt-10">
+                    <button class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors flex items-center mx-auto">
+                        <i class="fa fa-refresh mr-2"></i> 加载更多
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 帮助中心 -->
+    <section id="help" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">帮助中心</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">解答党建工作中的常见问题，提供操作指南和规范说明</p>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- 常见问题 -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-6 pb-2 border-b border-gray-200">常见问题</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- 问题1 -->
+                        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                            <button class="faq-toggle w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                                <span class="font-medium">什么是"三会一课"？具体有哪些要求？</span>
+                                <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content px-6 py-0 max-h-0 overflow-hidden transition-height">
+                                <div class="pb-4 text-gray-600">
+                                    <p class="mb-2"><strong>三会一课</strong>是指定期召开支部党员大会、支部委员会、党小组会，按时上好党课。</p>
+                                    <ul class="list-disc pl-5 space-y-1 mt-2">
+                                        <li><strong>支部党员大会</strong>：每季度至少召开一次</li>
+                                        <li><strong>支部委员会</strong>：每月至少召开一次</li>
+                                        <li><strong>党小组会</strong>：每月召开一至两次</li>
+                                        <li><strong>党课</strong>：每季度至少安排一次</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 问题2 -->
+                        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                            <button class="faq-toggle w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                                <span class="font-medium">会议记录有哪些常见错误需要避免？</span>
+                                <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content px-6 py-0 max-h-0 overflow-hidden transition-height">
+                                <div class="pb-4 text-gray-600">
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>会议定稿日期填写在周末或节假日</li>
+                                        <li>出席人数未达到应到人数的80%</li>
+                                        <li>未及时提醒长期缺席（半年以上）的人员</li>
+                                        <li>会议时间早于相关文件发布时间</li>
+                                        <li>会议内容记录不完整，特别是"第一议题"等关键内容</li>
+                                        <li>决议事项未明确责任人和完成时限</li>
+                                    </ul>
+                                    <p class="mt-2">系统会自动检测这些常见错误并给出提示。</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 问题3 -->
+                        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                            <button class="faq-toggle w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                                <span class="font-medium">如何高效完成支委会的会议记录？</span>
+                                <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content px-6 py-0 max-h-0 overflow-hidden transition-height">
+                                <div class="pb-4 text-gray-600">
+                                    <p class="mb-2">支委会记录可按照以下流程高效完成：</p>
+                                    <ol class="list-decimal pl-5 space-y-1 mt-2">
+                                        <li>首先记录"第一议题"内容，包括学习习近平新时代中国特色社会主义思想、传达上级意见、研究贯彻落实措施</li>
+                                        <li>记录工作部署情况，明确每项工作的责任部门和完成时限</li>
+                                        <li>如有选举事宜，详细记录选举过程和结果</li>
+                                        <li>记录其他需要讨论的事项</li>
+                                        <li>检查出席人数是否符合规定，日期是否合理</li>
+                                    </ol>
+                                    <p class="mt-2">系统会按照以上流程引导您填写，确保记录完整规范。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 操作指南 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6 pb-2 border-b border-gray-200">操作指南</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-lg shadow-sm">
+                            <h4 class="font-medium mb-3 flex items-center">
+                                <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm mr-2">1</span>
+                                如何创建会议记录
+                            </h4>
+                            <p class="text-sm text-gray-600">点击首页的"开始记录会议"按钮，或导航栏的"会议记录"，按照步骤填写会议信息，系统会引导您完成整个记录流程。</p>
+                        </div>
+                        
+                        <div class="bg-white p-5 rounded-lg shadow-sm">
+                            <h4 class="font-medium mb-3 flex items-center">
+                                <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm mr-2">2</span>
+                                如何查看历史资料
+                            </h4>
+                            <p class="text-sm text-gray-600">在"历史库"页面，您可以按年份和资料类型筛选查看前五年的年度计划、特色品牌和会议记录等资料。</p>
+                        </div>
+                        
+                        <div class="bg-white p-5 rounded-lg shadow-sm">
+                            <h4 class="font-medium mb-3 flex items-center">
+                                <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm mr-2">3</span>
+                                如何处理系统提示的错误
+                            </h4>
+                            <p class="text-sm text-gray-600">当系统提示日期、人数等错误时，请检查相关信息是否正确。如需特殊说明，可在备注中注明原因。</p>
+                        </div>
+                        
+                        <div class="bg-white p-5 rounded-lg shadow-sm">
+                            <h4 class="font-medium mb-3 flex items-center">
+                                <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-sm mr-2">4</span>
+                                如何获取"三会一课"详细说明
+                            </h4>
+                            <p class="text-sm text-gray-600">在选择会议类型时，将鼠标悬停在选项上，可查看该类型会议的详细说明。帮助中心也提供了完整解释。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        <i class="fa fa-flag mr-2"></i> 浙江农信党建会议记录系统
+                    </h3>
+                    <p class="text-gray-400 text-sm">为党建工作者提供高效、规范的会议记录解决方案，助力党建工作提质增效。</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#meeting-record" class="hover:text-white transition-colors">会议记录</a></li>
+                        <li><a href="#history" class="hover:text-white transition-colors">历史库</a></li>
+                        <li><a href="#help" class="hover:text-white transition-colors">帮助中心</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">联系我们</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fa fa-envelope-o mr-2"></i> party@zjnx.com</li>
+                        <li class="flex items-center"><i class="fa fa-phone mr-2"></i> 0571-88888888</li>
+                        <li class="flex items-center"><i class="fa fa-map-marker mr-2"></i> 浙江省杭州市...</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-gray-700 text-center text-gray-500 text-sm">
+                <p>© 2024 浙江农信党建会议记录系统 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 提交成功弹窗 -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="modal-content">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-check text-green-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">提交成功</h3>
+                <p class="text-gray-600 mb-6">会议记录已成功提交，将进入审核流程</p>
+                <button id="close-modal" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors w-full">
+                    确定
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 移动端菜单控制
+        document.querySelector('.fa-bars').parentElement.addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.remove('translate-x-full');
+        });
+        
+        document.getElementById('close-menu').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.add('translate-x-full');
+        });
+
+        // 步骤导航
+        const steps = ['step-1', 'step-2', 'step-3'];
+        let currentStep = 0;
+        
+        document.getElementById('next-btn').addEventListener('click', function() {
+            if (currentStep < steps.length - 1) {
+                // 隐藏当前步骤
+                document.getElementById(steps[currentStep]).classList.add('hidden');
+                // 显示下一步骤
+                currentStep++;
+                document.getElementById(steps[currentStep]).classList.remove('hidden');
+                
+                // 更新步骤指示器
+                updateStepIndicators();
+                
+                // 更新按钮状态
+                updateButtons();
+                
+                // 如果到了第二步，根据会议类型显示相应内容
+                if (currentStep === 1) {
+                    showMeetingContent();
+                }
+                
+                // 如果到了第三步，生成预览
+                if (currentStep === 2) {
+                    generatePreview();
+                }
+            }
+        });
+        
+        document.getElementById('prev-btn').addEventListener('click', function() {
+            if (currentStep > 0) {
+                // 隐藏当前步骤
+                document.getElementById(steps[currentStep]).classList.add('hidden');
+                // 显示上一步骤
+                currentStep--;
+                document.getElementById(steps[currentStep]).classList.remove('hidden');
+                
+                // 更新步骤指示器
+                updateStepIndicators();
+                
+                // 更新按钮状态
+                updateButtons();
+            }
+        });
+        
+        function updateStepIndicators() {
+            const stepItems = document.querySelectorAll('.step-item');
+            stepItems.forEach((item, index) => {
+                if (index === currentStep) {
+                    item.classList.add('active', 'border-primary', 'text-primary');
+                    item.classList.remove('border-gray-200', 'text-gray-500');
+                } else if (index < currentStep) {
+                    item.classList.remove('active', 'border-primary', 'text-primary');
+                    item.classList.add('border-gray-200', 'text-gray-500');
+                } else {
+                    item.classList.remove('active', 'border-primary', 'text-primary');
+                    item.classList.add('border-gray-200', 'text-gray-500');
+                }
+            });
+        }
+        
+        function updateButtons() {
+            if (currentStep === 0) {
+                document.getElementById('prev-btn').classList.add('hidden');
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('submit-btn').classList.add('hidden');
+            } else if (currentStep === steps.length - 1) {
+                document.getElementById('prev-btn').classList.remove('hidden');
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('submit-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('prev-btn').classList.remove('hidden');
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('submit-btn').classList.add('hidden');
+            }
+        }
+        
+        // 根据会议类型显示相应内容
+        function showMeetingContent() {
+            const meetingType = document.getElementById('meeting-type').value;
+            const contents = document.querySelectorAll('.meeting-content');
+            
+            // 先隐藏所有内容
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // 显示对应内容
+            if (meetingType === 'committee') {
+                document.getElementById('committee-content').classList.remove('hidden');
+            } else if (meetingType === 'general') {
+                document.getElementById('general-content').classList.remove('hidden');
+            } else if (meetingType === 'democratic') {
+                document.getElementById('democratic-content').classList.remove('hidden');
+            } else if (meetingType === 'lesson') {
+                document.getElementById('lesson-content').classList.remove('hidden');
+            } else if (meetingType === 'other') {
+                document.getElementById('other-content').classList.remove('hidden');
+            }
+        }
+        
+        // 会议类型变化时更新内容
+        document.getElementById('meeting-type').addEventListener('change', function() {
+            if (currentStep === 1) {
+                showMeetingContent();
+            }
+        });
+        
+        // 添加部署事项
+        document.getElementById('add-deployment').addEventListener('click', function() {
+            const deploymentsContainer = document.getElementById('deployments');
+            const deploymentItems = deploymentsContainer.querySelectorAll('.deployment-item');
+            const newIndex = deploymentItems.length + 1;
+            
+            const newDeployment = document.createElement('div');
+            newDeployment.className = 'deployment-item mb-4 p-4 border border-gray-200 rounded-lg';
+            newDeployment.innerHTML = `
+                <div class="flex justify-between items-start mb-2">
+                    <label class="block text-sm font-medium text-gray-700">部署事项 ${newIndex}</label>
+                    <button type="button" class="text-gray-400 hover:text-red-500 transition-colors delete-deployment">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </div>
+                <textarea rows="2" placeholder="请输入部署事项内容" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors mb-2"></textarea>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="text" placeholder="责任部门" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                    <input type="date" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                </div>
+            `;
+            
+            deploymentsContainer.appendChild(newDeployment);
+            
+            // 为新添加的删除按钮添加事件
+            newDeployment.querySelector('.delete-deployment').addEventListener('click', function() {
+                newDeployment.remove();
+                // 更新序号
+                updateDeploymentNumbers();
+            });
+        });
+        
+        // 删除部署事项
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.delete-deployment')) {
+                const item = e.target.closest('.deployment-item');
+                item.remove();
+                // 更新序号
+                updateDeploymentNumbers();
+            }
+        });
+        
+        // 更新部署事项序号
+        function updateDeploymentNumbers() {
+            const deploymentItems = document.querySelectorAll('.deployment-item');
+            deploymentItems.forEach((item, index) => {
+                item.querySelector('label').textContent = `部署事项 ${index + 1}`;
+            });
+        }
+        
+        // 生成预览
+        function generatePreview() {
+            document.getElementById('preview-type').textContent = document.getElementById('meeting-type').options[document.getElementById('meeting-type').selectedIndex].text || '-';
+            document.getElementById('preview-date').textContent = document.getElementById('meeting-date').value || '-';
+            document.getElementById('preview-time').textContent = document.getElementById('meeting-time').value || '-';
+            document.getElementById('preview-location').textContent = document.getElementById('meeting-location').value || '-';
+            document.getElementById('preview-theme').textContent = document.getElementById('meeting-theme').value || '-';
+            document.getElementById('preview-total').textContent = document.getElementById('total-members').value || '-';
+            document.getElementById('preview-present').textContent = document.getElementById('present-members').value || '-';
+            document.getElementById('preview-absent').textContent = document.getElementById('absent-members').value || '-';
+            document.getElementById('preview-recorder').textContent = document.getElementById('recorder').value || '-';
+        }
+        
+        // 提交表单
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            // 显示成功弹窗
+            const modal = document.getElementById('success-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            modal.classList.remove('hidden');
+            // 触发动画
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        });
+        
+        // 关闭弹窗
+        document.getElementById('close-modal').addEventListener('click', function() {
+            const modal = document.getElementById('success-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                // 重置表单
+                document.getElementById('meeting-form').reset();
+                // 返回第一步
+                while (currentStep > 0) {
+                    document.getElementById(steps[currentStep]).classList.add('hidden');
+                    currentStep--;
+                    document.getElementById(steps[currentStep]).classList.remove('hidden');
+                }
+                updateStepIndicators();
+                updateButtons();
+            }, 300);
+        });
+        
+        // 常见问题折叠面板
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                // 切换内容显示/隐藏
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+        
+        // 日期验证 - 检查是否为周末
+        document.getElementById('meeting-date').addEventListener('change', function() {
+            const date = new Date(this.value);
+            const day = date.getDay();
+            const dateWarning = document.getElementById('date-warning');
+            
+            // 0是周日，6是周六
+            if (day === 0 || day === 6) {
+                dateWarning.classList.remove('hidden');
+            } else {
+                dateWarning.classList.add('hidden');
+            }
+            
+            // 检查是否早于某些文件发布日期
+            checkDocumentDate(date);
+        });
+        
+        // 检查会议日期是否早于相关文件发布日期
+        function checkDocumentDate(meetingDate) {
+            // 示例：假设某些重要文件的发布日期
+            const importantDocuments = [
+                new Date('2024-07-22'),
+                new Date('2024-05-10'),
+                new Date('2024-03-15')
+            ];
+            
+            const documentWarning = document.getElementById('document-warning');
+            let hasLaterDocument = false;
+            
+            importantDocuments.forEach(docDate => {
+                if (meetingDate < docDate) {
+                    hasLaterDocument = true;
+                }
+            });
+            
+            if (hasLaterDocument) {
+                documentWarning.classList.remove('hidden');
+            } else {
+                documentWarning.classList.add('hidden');
+            }
+        }
+        
+        // 出席人数验证
+        function checkAttendance() {
+            const total = parseInt(document.getElementById('total-members').value) || 0;
+            const present = parseInt(document.getElementById('present-members').value) || 0;
+            const warning = document.getElementById('attendance-warning');
+            
+            if (total > 0 && present / total < 0.8) {
+                warning.classList.remove('hidden');
+            } else {
+                warning.classList.add('hidden');
+            }
+        }
+        
+        document.getElementById('total-members').addEventListener('input', checkAttendance);
+        document.getElementById('present-members').addEventListener('input', checkAttendance);
+        
+        // 缺席人员检查
+        document.getElementById('absent-members').addEventListener('input', function() {
+            const absent = this.value;
+            const warning = document.getElementById('absent-warning');
+            
+            // 检查是否包含长期缺席人员（示例）
+            if (absent.includes('李') || absent.includes('王')) {
+                warning.classList.remove('hidden');
+            } else {
+                warning.classList.add('hidden');
+            }
+        });
+        
+        // 滚动时导航栏样式变化
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2');
+                header.classList.remove('py-3');
+            } else {
+                header.classList.add('py-3');
+                header.classList.remove('py-2');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                document.getElementById('mobile-menu').classList.add('translate-x-full');
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
